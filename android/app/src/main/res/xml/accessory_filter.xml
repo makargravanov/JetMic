@@ -1,0 +1,6 @@
+<resources>
+    <usb-accessory
+        manufacturer="Print Mint AI"
+        model="JetMic"
+        version="0.1.0" />
+</resources>

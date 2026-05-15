@@ -1,0 +1,21 @@
+[workspace]
+members = [
+    "crates/protocol",
+    "crates/ringbuf",
+    "android/native",
+    "desktop",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/print-mint-ai/JetMic"
+
+[workspace.dependencies]
+anyhow = "1.0"
+crossbeam-channel = "0.5"
+jetmic-protocol = { path = "crates/protocol" }
+jetmic-ringbuf = { path = "crates/ringbuf" }
+libc = "0.2"
+thiserror = "2.0"

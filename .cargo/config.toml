@@ -1,0 +1,6 @@
+[target.aarch64-linux-android]
+linker = "C:/Users/Alex/AppData/Local/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android35-clang.cmd"
+ar = "C:/Users/Alex/AppData/Local/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-ar.exe"
+
+[env]
+ANDROID_NDK_HOME = "C:/Users/Alex/AppData/Local/Android/Sdk/ndk/29.0.14206865"
