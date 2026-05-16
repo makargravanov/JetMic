@@ -1,0 +1,32 @@
+[1778887917.654] main       JetMic desktop starting; args=["C:\\Users\\Alex\\print-mint-ai\\JetMic\\target\\debug\\jetmic-desktop.exe"]
+[1778887923.045] app        start requested
+[1778887923.051] app        receiver worker started
+[1778887923.056] state      Connecting: Opening USB accessory
+[1778887923.062] app        creating audio channel
+[1778887923.068] app        starting WASAPI output
+[1778887923.078] audio      spawning WASAPI worker
+[1778887923.084] audio      initializing COM for WASAPI worker
+[1778887923.090] audio      created WASAPI device enumerator
+[1778887923.096] audio      got default render endpoint
+[1778887923.099] audio      activated WASAPI audio client
+[1778887923.100] audio      device periods default=10000 us minimum=3000 us
+[1778887923.102] audio      testing exclusive format PKEY_AudioEngine_DeviceFormat: I24Packed 48000 Hz 2 ch
+[1778887923.104] audio      format supported: PKEY_AudioEngine_DeviceFormat
+[1778887923.105] audio      selected output format PKEY_AudioEngine_DeviceFormat: I24Packed 48000 Hz 2 ch
+[1778887923.106] audio      trying exclusive event initialize format=PKEY_AudioEngine_DeviceFormat period=3000 us
+[1778887923.112] audio      exclusive event initialize ok at 3000 us
+[1778887923.113] audio      initialized exclusive event stream period=3000 us
+[1778887923.114] audio      WASAPI event handle set
+[1778887923.115] audio      WASAPI render buffer frames=144
+[1778887923.116] audio      WASAPI stream started
+[1778887923.117] audio      WASAPI worker reported started
+[1778887923.118] app        opening USB transport
+[1778887923.119] usb        opening AOA receiver
+[1778887923.128] usb        found AOA device 18d1:2d01; opening
+[1778887923.129] audio      output underrun
+[1778887923.130] app        receiver worker failed: AOA device 18d1:2d01 is present, but JetMic cannot open it. On Windows, bind USB\VID_18D1&PID_2D01&MI_00 to WinUSB/libusbK; MI_01 is ADB and is not the audio interface.: Access denied (insufficient permissions)
+[1778887923.131] app        receiver worker exited
+[1778887923.145] audio      audio channel disconnected; stopping WASAPI worker
+[1778887934.804] app        stop requested
+[1778887934.805] app        receiver worker joined
+[1778887934.806] state      Idle: Stopped
