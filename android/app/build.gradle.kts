@@ -4,15 +4,26 @@ plugins {
 }
 
 android {
-    namespace = "ai.printmint.jetmic"
+    namespace = "gh.makargravanov"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "ai.printmint.jetmic"
+        applicationId = "gh.makargravanov"
         minSdk = 34
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+        }
+    }
+
+    lint {
+        checkReleaseBuilds = false
     }
 
     sourceSets {

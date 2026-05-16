@@ -10,7 +10,7 @@ resolver = "2"
 [workspace.package]
 edition = "2024"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/print-mint-ai/JetMic"
+repository = "https://github.com/makargravanov/JetMic"
 
 [workspace.dependencies]
 anyhow = "1.0"

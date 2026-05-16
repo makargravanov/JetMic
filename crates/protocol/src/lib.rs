@@ -55,7 +55,9 @@ impl StreamStats {
         if let Some(previous) = previous {
             let expected = previous.sequence.wrapping_add(1);
             if current.sequence != expected {
-                self.packets_lost += current.sequence.wrapping_sub(expected);
+                if current.sequence > expected {
+                    self.packets_lost += current.sequence - expected;
+                }
             }
 
             if current.monotonic_timestamp_us < previous.monotonic_timestamp_us {
@@ -82,22 +84,44 @@ pub enum ProtocolError {
 }
 
 pub fn encode(packet: &Packet) -> Result<Vec<u8>, ProtocolError> {
-    let payload_len: u32 = packet
-        .payload
+    let mut out = Vec::with_capacity(HEADER_LEN + packet.payload.len());
+    encode_into(packet, &mut out)?;
+    Ok(out)
+}
+
+pub fn encode_into(packet: &Packet, out: &mut Vec<u8>) -> Result<(), ProtocolError> {
+    encode_parts_into(
+        packet.kind,
+        packet.sequence,
+        packet.monotonic_timestamp_us,
+        &packet.payload,
+        out,
+    )
+}
+
+pub fn encode_parts_into(
+    kind: PacketKind,
+    sequence: u64,
+    monotonic_timestamp_us: u64,
+    payload: &[u8],
+    out: &mut Vec<u8>,
+) -> Result<(), ProtocolError> {
+    let payload_len: u32 = payload
         .len()
         .try_into()
         .map_err(|_| ProtocolError::PayloadTooLarge)?;
 
-    let mut out = Vec::with_capacity(HEADER_LEN + packet.payload.len());
+    out.clear();
+    out.reserve(HEADER_LEN + payload.len());
     out.extend_from_slice(&MAGIC);
     out.push(VERSION);
-    out.push(packet.kind as u8);
+    out.push(kind as u8);
     out.extend_from_slice(&0u16.to_le_bytes());
-    out.extend_from_slice(&packet.sequence.to_le_bytes());
-    out.extend_from_slice(&packet.monotonic_timestamp_us.to_le_bytes());
+    out.extend_from_slice(&sequence.to_le_bytes());
+    out.extend_from_slice(&monotonic_timestamp_us.to_le_bytes());
     out.extend_from_slice(&payload_len.to_le_bytes());
-    out.extend_from_slice(&packet.payload);
-    Ok(out)
+    out.extend_from_slice(payload);
+    Ok(())
 }
 
 pub fn decode(bytes: &[u8]) -> Result<Packet, ProtocolError> {
@@ -124,6 +148,23 @@ pub fn decode(bytes: &[u8]) -> Result<Packet, ProtocolError> {
         monotonic_timestamp_us: u64::from_le_bytes(bytes[16..24].try_into().unwrap()),
         payload: bytes[HEADER_LEN..].to_vec(),
     })
+}
+
+pub fn declared_packet_len(bytes: &[u8]) -> Result<usize, ProtocolError> {
+    if bytes.len() < HEADER_LEN {
+        return Err(ProtocolError::ShortPacket);
+    }
+
+    if bytes[0..4] != MAGIC {
+        return Err(ProtocolError::InvalidMagic);
+    }
+
+    if bytes[4] != VERSION {
+        return Err(ProtocolError::UnsupportedVersion(bytes[4]));
+    }
+
+    let payload_len = u32::from_le_bytes(bytes[24..28].try_into().unwrap()) as usize;
+    Ok(HEADER_LEN + payload_len)
 }
 
 pub fn hello_payload() -> Vec<u8> {

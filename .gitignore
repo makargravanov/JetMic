@@ -1,7 +1,9 @@
 /target/
 /.gradle/
 /android/.gradle/
+/android/.idea/
 /android/app/build/
 /android/build/
+/android/local.properties
 /.idea/
 *.iml

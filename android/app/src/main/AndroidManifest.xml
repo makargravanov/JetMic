@@ -14,7 +14,7 @@
         android:label="JetMic"
         android:theme="@style/Theme.JetMic">
         <activity
-            android:name=".MainActivity"
+            android:name="gh.makargravanov.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -30,7 +30,7 @@
         </activity>
 
         <service
-            android:name=".JetMicService"
+            android:name="gh.makargravanov.JetMicService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
     </application>
